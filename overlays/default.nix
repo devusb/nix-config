@@ -76,6 +76,15 @@ let
         }
       );
 
+      bluebubbles = prev.bluebubbles.overrideAttrs (finalAttrs: old: {
+        extraWrapProgramArgs = [
+          "--prefix"
+          "LD_LIBRARY_PATH"
+          ":"
+          "${placeholder "out"}/app/bluebubbles/lib"
+        ];
+      });
+
       aws-sso-cli = prev.aws-sso-cli.overrideAttrs {
         doCheck = !prev.stdenv.hostPlatform.isDarwin;
       };
