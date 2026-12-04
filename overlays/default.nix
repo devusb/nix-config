@@ -26,16 +26,6 @@ let
         '';
       });
 
-      chiaki-ng = prev.chiaki-ng.overrideAttrs (old: {
-        version = "1.10.0-unstable-2026-07-04";
-        src = old.src.override {
-          tag = null;
-          rev = "6547d8aed03503646fe1043512616e26c03fa9db";
-          hash = "sha256-Eb7LCfb58TT7zTSl+/j5/ImP+4LDJdcbODPmgJ/YXK0=";
-        };
-        patches = [ ];
-      });
-
       xwayland-satellite = prev.xwayland-satellite.overrideAttrs (old: {
         patches = (old.patches or [ ]) ++ [
           # fix for xwayland screen size lagging behind output mode changes: https://github.com/Supreeeme/xwayland-satellite/pull/495
