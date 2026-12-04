@@ -86,6 +86,10 @@
   programs.mcp = {
     enable = true;
     servers = {
+      ashby = {
+        description = "Ashby MCP Server";
+        url = "https://mcp.ashbyhq.com/mcp/v1";
+      };
       fellow = {
         description = "Fellow MCP Server";
         url = "https://fellow.app/mcp";
