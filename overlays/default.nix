@@ -36,44 +36,12 @@ let
         ];
       });
 
-      # https://github.com/NixOS/nixpkgs/issues/573527
-      atuin = prev.atuin.overrideAttrs (old: {
-        checkFlags =
-          (old.checkFlags or [ ])
-          ++ prev.lib.optionals prev.stdenv.hostPlatform.isDarwin [
-            "--skip=filtered_commands_leave_no_captured_output"
-            "--skip=bash_preexec"
-          ];
-      });
-
       # https://github.com/NixOS/nixpkgs/pull/599542
       chiaki-ng = prev.chiaki-ng.overrideAttrs (old: {
         cmakeFlags = (old.cmakeFlags or [ ]) ++ [
           "-DNANOPB_GENERATOR_PY=${prev.nanopb}/bin/.nanopb_generator.py-wrapped"
         ];
       });
-
-      aws-sso-cli = prev.aws-sso-cli.overrideAttrs {
-        doCheck = !prev.stdenv.hostPlatform.isDarwin;
-      };
-
-      openldap = prev.openldap.overrideAttrs {
-        doCheck = !prev.stdenv.hostPlatform.isi686;
-      };
-
-      pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
-        (self: super: {
-          # skip additional tests that seem to require network access
-          slack-sdk = super.slack-sdk.overridePythonAttrs (old: {
-            disabledTests = old.disabledTests ++ [
-              "test_web_client_http_retry"
-              "test_web_client_http_retry_connection"
-              "test_webhook_http_retry"
-              "test_issue_690_oauth_v2_access"
-            ];
-          });
-        })
-      ];
     };
 in
 inputs.nixpkgs.lib.composeManyExtensions [
