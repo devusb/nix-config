@@ -66,6 +66,13 @@ let
         }
       );
 
+      # https://github.com/NixOS/nixpkgs/pull/599542
+      chiaki-ng = prev.chiaki-ng.overrideAttrs (old: {
+        cmakeFlags = (old.cmakeFlags or [ ]) ++ [
+          "-DNANOPB_GENERATOR_PY=${prev.nanopb}/bin/.nanopb_generator.py-wrapped"
+        ];
+      });
+
       aws-sso-cli = prev.aws-sso-cli.overrideAttrs {
         doCheck = !prev.stdenv.hostPlatform.isDarwin;
       };
