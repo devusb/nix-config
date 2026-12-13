@@ -31,12 +31,7 @@ in
 {
   programs.codex = {
     enable = true;
-    package = pkgs.llm-agents.codex.override {
-      aws-lc = pkgs.aws-lc.override {
-        withOpenSSLShim = true;
-        symbolPrefix = null;
-      };
-    };
+    package = pkgs.llm-agents.codex;
     enableMcpIntegration = true;
     marketplaces.superpowers-dev = lib.mkForce superpowersMarketplace;
     settings = {
