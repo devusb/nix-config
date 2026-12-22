@@ -12,7 +12,6 @@
     ../common/_1password.nix
     ../common/docker.nix
     ../common/libvirt.nix
-    ../common/mesa-git.nix
     ../common/niri.nix
     ./sunshine.nix
   ];
