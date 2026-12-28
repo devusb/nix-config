@@ -225,33 +225,6 @@
     };
   };
 
-  programs.agent-deck = {
-    enable = true;
-    claudeCodeHooks.enable = true;
-    settings = {
-      default_tool = "claude";
-      sync_title = false;
-      theme = "dark";
-      fork = {
-        worktree = false;
-      };
-      updates = {
-        auto_update = false;
-        check_enabled = false;
-        notify_in_cli = false;
-      };
-      worktree.default_location = "subdirectory";
-
-      claude = {
-        dangerous_mode = false;
-        allow_dangerous_mode = true;
-        auto_mode = true;
-        use_chrome = false;
-        use_teammate_mode = true;
-      };
-    };
-  };
-
   xdg.configFile."wolweb-cli.yaml".text = builtins.toJSON {
     server = "http://sophia:8089";
   };
