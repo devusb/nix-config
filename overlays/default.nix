@@ -36,6 +36,34 @@ let
         ];
       });
 
+      # https://github.com/NixOS/nixpkgs/pull/608936
+      niri = prev.niri.overrideAttrs (
+        finalAttrs: old: {
+          version = "26.12";
+          src = prev.fetchFromGitHub {
+            owner = "niri-wm";
+            repo = "niri";
+            tag = "v${finalAttrs.version}";
+            hash = "sha256-wEZbbqNJKD1faBXwjys5UPa6My0rahSmk6VC/nAy2A0=";
+          };
+          cargoHash = "sha256-GlP/o9r1b2xsgH7Op26+zRV5KLZIFfyKJ64Tbe/GRT0=";
+          postPatch = ''
+            patchShebangs resources/niri-session
+            substituteInPlace resources/niri.service \
+              --replace-fail 'ExecStart=niri' "ExecStart=$out/bin/niri"
+          '';
+          nativeBuildInputs = old.nativeBuildInputs ++ [ prev.copyDesktopItems ];
+          buildInputs = prev.lib.remove prev.libdisplay-info_0_3 old.buildInputs ++ [
+            prev.libdisplay-info
+          ];
+          desktopItems = [ "${finalAttrs.src}/resources/rs.bxt.niri.desktop" ];
+          postInstall = old.postInstall + ''
+            install -Dm0644 resources/niri.png -t $out/share/icons/hicolor/256x256/apps
+            install -Dm0644 resources/niri.svg -t $out/share/icons/hicolor/scalable/apps
+          '';
+        }
+      );
+
       # https://github.com/NixOS/nixpkgs/pull/599542
       chiaki-ng = prev.chiaki-ng.overrideAttrs (old: {
         cmakeFlags = (old.cmakeFlags or [ ]) ++ [
