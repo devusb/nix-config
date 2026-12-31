@@ -64,13 +64,6 @@ let
         }
       );
 
-      # https://github.com/NixOS/nixpkgs/pull/599542
-      chiaki-ng = prev.chiaki-ng.overrideAttrs (old: {
-        cmakeFlags = (old.cmakeFlags or [ ]) ++ [
-          "-DNANOPB_GENERATOR_PY=${prev.nanopb}/bin/.nanopb_generator.py-wrapped"
-        ];
-      });
-
       # https://github.com/NixOS/nixpkgs/issues/607735
       geos =
         if prev.stdenv.hostPlatform.isDarwin then
