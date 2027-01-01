@@ -42,18 +42,6 @@ let
           prev.geos.overrideAttrs { doCheck = false; }
         else
           prev.geos;
-
-      # https://github.com/NixOS/nixpkgs/pull/607718
-      gfxstream =
-        if prev.stdenv.hostPlatform.isDarwin then
-          prev.gfxstream.overrideAttrs (old: {
-            postPatch = (old.postPatch or "") + ''
-              substituteInPlace host/gl/glestranslator/EGL/MacNative.m \
-                --replace-fail 'IOSurfaceRef* surface = (IOSurfaceRef*)iosurface;' 'IOSurfaceRef surface = (IOSurfaceRef)iosurface;'
-            '';
-          })
-        else
-          prev.gfxstream;
     };
 in
 inputs.nixpkgs.lib.composeManyExtensions [
