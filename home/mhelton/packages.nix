@@ -222,6 +222,7 @@
       style = "auto";
       inline_height = 0;
       update_check = false;
+      threads.enabled = true;
     };
   };
 
