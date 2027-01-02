@@ -41,6 +41,11 @@ let
     ### Decisions
     Record in a seperate file in docs every decision you make that isn't part of the design docs. For example, if you find that guidance offers a choice of two pathways and you choose one without prompting, make sure you write that out in the docs file with enough context for the user to be able to understand what was decided and why.
   '';
+
+  atuinMcp = {
+    command = lib.getExe config.programs.atuin.package;
+    args = [ "mcp" ];
+  };
 in
 {
   imports = [
@@ -51,9 +56,11 @@ in
 
   programs.codex = lib.mkIf codexEnabled {
     inherit context marketplaces;
+    settings.mcp_servers.atuin = atuinMcp;
   };
 
   programs.claude-code = lib.mkIf claudeEnabled {
     inherit context marketplaces;
+    mcpServers.atuin = atuinMcp;
   };
 }
